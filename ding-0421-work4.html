@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>果然鲜 · 水果蔬果商城｜第 4 次上机作业</title>
+<link rel="stylesheet" href="./style.css" />
+<style>
+  .time-rule.active{background:#e2f3e7;color:#1b6a45;font-weight:bold}
+  .cart-items .empty{text-align:center;color:#849188;padding:14px 0;font-size:12px}
+  .cart-row .qty{color:#2f8b5f}
+  .goods-price span{font-size:12px;color:#92a79a;font-weight:400}
+  .summary b.off{color:#2f8b5f}
+  .message.hint{color:#bf654e}
+  .goods-heading .end{margin:0;color:#7b8a80;font-size:12px}
+  .topbar{justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">果然鲜<small>FRESH FRUIT &amp; VEG</small></div>
+    <a class="cart-link" href="#cart">🛒 购物车 <b id="cartCount">0</b> 件</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">FRESH FRUIT &amp; VEGETABLE MARKET</p>
+      <h1>果然鲜 · 水果蔬果商城</h1>
+      <p class="hero-text">
+        产地直采、当日分拣的水果与蔬果。<br />
+        每天 07:00–09:00 立减 3 元、19:00–21:00 立减 5 元，满 99 元再减 10 元并免配送费。
+      </p>
+      <a class="hero-link" href="#goods">去挑水果 →</a>
+    </div>
+    <div class="hero-icon">🍉</div>
+  </section>
+
+  <div class="clock-order-grid">
+
+    <section class="panel">
+      <h2>🕒 当前时间</h2>
+
+      <div class="clock" id="clock">
+        <i class="num n12">12</i>
+        <i class="num n1">1</i>
+        <i class="num n2">2</i>
+        <i class="num n3">3</i>
+        <i class="num n4">4</i>
+        <i class="num n5">5</i>
+        <i class="num n6">6</i>
+        <i class="num n7">7</i>
+        <i class="num n8">8</i>
+        <i class="num n9">9</i>
+        <i class="num n10">10</i>
+        <i class="num n11">11</i>
+
+        <div class="hand hour" id="hourHand"></div>
+        <div class="hand minute" id="minuteHand"></div>
+        <div class="hand second" id="secondHand"></div>
+        <div class="pin"></div>
+      </div>
+
+      <div class="digital" id="digital">--:--:--</div>
+      <div class="date" id="dateText">正在读取本地时间…</div>
+
+      <div class="time-rule" id="timeRule">
+        07:00–09:00 减 3 元 ／ 19:00–21:00 减 5 元<br />
+        <span id="ruleNow">当前不在优惠时段</span>
+      </div>
+    </section>
+
+    <section class="panel" id="cart">
+      <h2>🧺 购物车</h2>
+
+      <div class="cart-items" id="cartItems">
+        <p class="empty">购物车还是空的，先去挑几件水果吧</p>
+      </div>
+
+      <div class="summary">
+        <div><p>商品总额</p><b id="sumGoods">¥0.00</b></div>
+        <div><p>配送费</p><b id="sumDelivery">¥0.00</b></div>
+        <div><p>金额优惠</p><b class="off" id="sumAmountOff">-¥0.00</b></div>
+        <div><p>时间优惠</p><b class="off" id="sumTimeOff">-¥0.00</b></div>
+        <div class="pay-total"><p>应付金额</p><b id="sumPayable">¥0.00</b></div>
+      </div>
+
+      <button class="checkout-btn" type="button" id="checkoutBtn">去结算</button>
+      <p class="message" id="message">满 99 元立减 10 元，并免配送费。</p>
+    </section>
+  </div>
+
+  <div class="goods-heading" id="goods">
+    <div>
+      <h2>当季鲜品</h2>
+      <p>共 3 款 · 价格按份计算，加入购物车可累加数量</p>
+    </div>
+    <p class="end">优惠时段按下单时刻的本地时间判断</p>
+  </div>
+
+  <div class="goods-grid">
+    <article class="goods-card">
+      <div class="goods-picture"><i>当季热销</i>🍎</div>
+      <h3>烟台红富士苹果</h3>
+      <p class="goods-desc">山东烟台 80# 大果，果肉脆甜多汁，果香浓，适合直接鲜食。</p>
+      <div class="goods-price">¥25.90 <span>/ 5 个装</span></div>
+      <input type="button" value="加入购物车" data-add="apple" />
+    </article>
+
+    <article class="goods-card">
+      <div class="goods-picture"><i>今日到货</i>🍇</div>
+      <h3>阳光玫瑰葡萄</h3>
+      <p class="goods-desc">云南产地直采，无籽脆爽，入口带淡淡玫瑰香，冷藏后风味更佳。</p>
+      <div class="goods-price">¥32.80 <span>/ 约 500g</span></div>
+      <input type="button" value="加入购物车" data-add="grape" />
+    </article>
+
+    <article class="goods-card">
+      <div class="goods-picture"><i>轻食推荐</i>🥑</div>
+      <h3>墨西哥牛油果</h3>
+      <p class="goods-desc">后熟型果，果肉绵密油润，做沙拉、配吐司或打奶昔都合适。</p>
+      <div class="goods-price">¥12.90 <span>/ 2 颗装</span></div>
+      <input type="button" value="加入购物车" data-add="avocado" />
+    </article>
+  </div>
+
+  <section class="rules">
+    <h2>金额优惠规则</h2>
+    <div class="rules-grid">
+      <div><b>商品总额不足 ¥59</b><p>按原价结算，不收配送费。</p></div>
+      <div><b>¥59 至不足 ¥99</b><p>加收 ¥6 配送费。</p></div>
+      <div><b>¥99 及以上</b><p>立减 ¥10，且不收配送费。</p></div>
+    </div>
+    <p class="note">
+      最终应付金额 ＝ 商品总额 ＋ 配送费 － 金额优惠 － 时间优惠。<br />
+      时间优惠按页面模拟时钟读取的电脑本地时间判断：07:00–09:00（含 07:00，不含 09:00）减 3 元；19:00–21:00（含 19:00，不含 21:00）减 5 元；购物车为空时不计算时间优惠。
+    </p>
+  </section>
+</div>
+
+<script>
+var products = [
+  { id: 'apple',   name: '烟台红富士苹果', emoji: '🍎', price: 25.90, unit: '5 个装' },
+  { id: 'grape',   name: '阳光玫瑰葡萄',   emoji: '🍇', price: 32.80, unit: '约 500g' },
+  { id: 'avocado', name: '墨西哥牛油果',   emoji: '🥑', price: 12.90, unit: '2 颗装' }
+];
+
+var discountWindows = [
+  { start: '07:00', end: '09:00', minus: 3, label: '早市时段' },
+  { start: '19:00', end: '21:00', minus: 5, label: '晚市时段' }
+];
+
+var RULE = {
+  FREE_LINE: 59,
+  BIG_LINE: 99,
+  DELIVERY_FEE: 6,
+  BIG_MINUS: 10
+};
+
+var cart = [];
+var goodsTotal = 0;
+var weekdayNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+function money(num) {
+  return '¥' + num.toFixed(2);
+}
+
+function pad(num) {
+  return num < 10 ? '0' + num : '' + num;
+}
+
+function toMinutes(hhmm) {
+  var parts = hhmm.split(':');
+  return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+}
+
+function findProduct(id) {
+  for (var i = 0; i < products.length; i++) {
+    if (products[i].id === id) {
+      return products[i];
+    }
+  }
+  return null;
+}
+
+function setMessage(text, isHint) {
+  var el = document.getElementById('message');
+  el.textContent = text;
+  if (isHint) {
+    el.classList.add('hint');
+  } else {
+    el.classList.remove('hint');
+  }
+}
+
+function getTimeDiscount(now) {
+  var minutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+
+  for (var i = 0; i < discountWindows.length; i++) {
+    var w = discountWindows[i];
+    var start = toMinutes(w.start);
+    var end = toMinutes(w.end);
+
+    if (minutes >= start && minutes < end) {
+      return { minus: w.minus, label: w.label };
+    }
+  }
+  return null;
+}
+
+function addToCart(id) {
+  var found = false;
+
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].id === id) {
+      cart[i].qty = cart[i].qty + 1;
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
+    cart.push({ id: id, qty: 1 });
+  }
+
+  var p = findProduct(id);
+  setMessage('已加入购物车：' + p.emoji + ' ' + p.name, false);
+  renderCart();
+}
+
+function removeOne(id) {
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].id === id) {
+      cart[i].qty = cart[i].qty - 1;
+      var p = findProduct(id);
+
+      if (cart[i].qty <= 0) {
+        cart.splice(i, 1);
+        setMessage('已移除：' + p.emoji + ' ' + p.name, false);
+      } else {
+        setMessage(p.emoji + ' ' + p.name + ' 数量减为 ' + cart[i].qty + ' 件', false);
+      }
+      break;
+    }
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  var box = document.getElementById('cartItems');
+  var html = '';
+  var totalQty = 0;
+
+  goodsTotal = 0;
+
+  for (var i = 0; i < cart.length; i++) {
+    var item = cart[i];
+    var p = findProduct(item.id);
+    if (!p) {
+      continue;
+    }
+
+    var sub = p.price * item.qty;
+    totalQty = totalQty + item.qty;
+    goodsTotal = goodsTotal + sub;
+
+    html += '<div class="cart-row">' +
+              '<p>' + p.emoji + ' ' + p.name + ' <b class="qty">× ' + item.qty + '</b></p>' +
+              '<b>' + money(sub) + '</b>' +
+              '<input type="button" value="移除" data-remove="' + p.id + '" />' +
+            '</div>';
+  }
+
+  if (cart.length === 0) {
+    box.innerHTML = '<p class="empty">购物车还是空的，先去挑几件水果吧</p>';
+  } else {
+    box.innerHTML = html;
+  }
+
+  document.getElementById('cartCount').textContent = totalQty;
+  updateSummary(goodsTotal);
+}
+
+function updateSummary(total) {
+  var delivery = 0;
+  var amountOff = 0;
+
+  if (total >= RULE.BIG_LINE) {
+    amountOff = RULE.BIG_MINUS;
+    delivery = 0;
+  } else if (total >= RULE.FREE_LINE) {
+    delivery = RULE.DELIVERY_FEE;
+  } else {
+    delivery = 0;
+  }
+
+  var info = getTimeDiscount(new Date());
+  var timeOff = 0;
+  if (total > 0 && info !== null) {
+    timeOff = info.minus;
+  }
+
+  var payable = total + delivery - amountOff - timeOff;
+  if (payable < 0) {
+    payable = 0;
+  }
+
+  document.getElementById('sumGoods').textContent = money(total);
+  document.getElementById('sumDelivery').textContent = money(delivery);
+  document.getElementById('sumAmountOff').textContent = '-' + money(amountOff);
+  document.getElementById('sumTimeOff').textContent = '-' + money(timeOff);
+  document.getElementById('sumPayable').textContent = money(payable);
+}
+
+function updateClock() {
+  var now = new Date();
+
+  var h = now.getHours();
+  var m = now.getMinutes();
+  var s = now.getSeconds();
+
+  document.getElementById('hourHand').style.transform =
+    'translateX(-50%) rotate(' + (h % 12 * 30 + m * 0.5) + 'deg)';
+  document.getElementById('minuteHand').style.transform =
+    'translateX(-50%) rotate(' + (m * 6 + s * 0.1) + 'deg)';
+  document.getElementById('secondHand').style.transform =
+    'translateX(-50%) rotate(' + (s * 6) + 'deg)';
+
+  document.getElementById('digital').textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+  document.getElementById('dateText').textContent =
+    now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 ' +
+    weekdayNames[now.getDay()];
+
+  var info = getTimeDiscount(now);
+  var ruleEl = document.getElementById('timeRule');
+  var nowEl = document.getElementById('ruleNow');
+
+  if (info !== null) {
+    nowEl.textContent = '当前处于' + info.label + '，结算时立减 ' + info.minus + ' 元';
+    ruleEl.classList.add('active');
+  } else {
+    nowEl.textContent = '当前不在优惠时段，结算不享受时间优惠';
+    ruleEl.classList.remove('active');
+  }
+}
+
+document.addEventListener('click', function (event) {
+  var addBtn = event.target.closest('[data-add]');
+  if (addBtn) {
+    addToCart(addBtn.getAttribute('data-add'));
+    return;
+  }
+
+  var removeBtn = event.target.closest('[data-remove]');
+  if (removeBtn) {
+    removeOne(removeBtn.getAttribute('data-remove'));
+    return;
+  }
+
+  if (event.target.closest('#checkoutBtn')) {
+    if (cart.length === 0) {
+      setMessage('购物车为空，先加入商品再结算吧。', true);
+      return;
+    }
+
+    var qty = 0;
+    for (var i = 0; i < cart.length; i++) {
+      qty = qty + cart[i].qty;
+    }
+
+    var info = getTimeDiscount(new Date());
+    var payable = document.getElementById('sumPayable').textContent;
+
+    if (info !== null) {
+      setMessage('演示下单成功：共 ' + qty + ' 件，应付 ' + payable +
+                 '（已享' + info.label + '减 ' + info.minus + ' 元）', false);
+    } else {
+      setMessage('演示下单成功：共 ' + qty + ' 件，应付 ' + payable + '（当前无时间优惠）', false);
+    }
+  }
+});
+
+function init() {
+  renderCart();
+  updateClock();
+
+  setInterval(function () {
+    updateClock();
+    updateSummary(goodsTotal);
+  }, 1000);
+}
+
+init();
+</script>
+</body>
+</html>
